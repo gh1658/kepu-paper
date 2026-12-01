@@ -22,6 +22,10 @@ film/cues.py      音效编排
 
 确认环境，缺什么告诉用户：Node、带 `numpy scipy opencv-python imageio-ffmpeg` 的 Python、Chrome 或 Edge、一块独立显卡。缺 Python 包时用 `pip install`，先征得用户同意。
 
+本技能不依赖特定的 agent 或模型，但流程里有两步用到可选能力。没有时这样处理，并提前告诉用户：
+- **不能联网搜索**：请用户提供资料或链接；找不到依据的说法在依据表里标为“未核实”，片中不说成定论。
+- **不能看图**：每次出静帧或抽帧后，请用户打开 `stills/sheet.png` 或 `stills/qa.png`，按 `references/qa.md` 的清单描述问题，你再修改。
+
 新建工程：
 
 ```bash
