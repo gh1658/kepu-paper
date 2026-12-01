@@ -4,7 +4,34 @@
 
 整部片子都发生在一张真实光影的纸质桌面上：数字变成纸的厚度，时间变成钟，重复变成盖章。没有配音，也没有音乐，只有中文字幕和程序合成、精确卡点的音效。最后用无头 Chrome 加 GPU 离线渲染成 1080p60 视频。
 
-> 示例作品：《为什么时间越过越快》，片长 2 分 09 秒。完整工程在 [`examples/time-film/`](examples/time-film/)。
+![《改了十遍的论文为什么还有错字》片头](docs/screenshots/hero.jpg)
+
+## 作品
+
+以下截图都来自用这个技能做出的成片，每部约 2 到 2 分半钟。其中《为什么时间越过越快》的完整工程在 [`examples/time-film/`](examples/time-film/)。
+
+<table>
+<tr>
+<td width="33%"><img src="docs/screenshots/time.jpg" alt="为什么时间越过越快"><br><sub>为什么时间越过越快</sub></td>
+<td width="33%"><img src="docs/screenshots/dk.jpg" alt="愚昧之巅"><br><sub>愚昧之巅</sub></td>
+<td width="33%"><img src="docs/screenshots/eye.jpg" alt="近视是看书看出来的吗"><br><sub>近视是看书看出来的吗</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/qiuku.jpg" alt="秋裤"><br><sub>秋裤：冻着了真的会感冒吗</sub></td>
+<td><img src="docs/screenshots/pretty.jpg" alt="为什么好看的人性格都不太好"><br><sub>为什么好看的人性格都不太好</sub></td>
+<td><img src="docs/screenshots/tear.jpg" alt="从此处撕开为什么撕不开"><br><sub>从此处撕开为什么撕不开</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/typo.jpg" alt="改了十遍的论文为什么还有错字"><br><sub>改了十遍的论文为什么还有错字</sub></td>
+<td><img src="docs/screenshots/yangxing.jpg" alt="两道杠"><br><sub>两道杠：阳性就是得病了吗</sub></td>
+<td><img src="docs/screenshots/sleep.jpg" alt="为什么睡够了还是累"><br><sub>为什么睡够了还是累</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/chores.jpg" alt="都是我干的"><br><sub>都是我干的</sub></td>
+<td><img src="docs/screenshots/battery.jpg" alt="没电了"><br><sub>没电了</sub></td>
+<td><img src="docs/screenshots/byline.jpg" alt="署名"><br><sub>署名</sub></td>
+</tr>
+</table>
 
 ## 特点
 
