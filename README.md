@@ -1,6 +1,8 @@
 # kepu-paper · 纸页科普片
 
-一个 [Claude Code](https://claude.com/claude-code) 技能（Skill），用来制作“纸页时光”风格的中文科普动画短片。
+一个 AI agent 技能（Skill），用来制作“纸页时光”风格的中文科普动画短片。
+
+它遵循 [Agent Skills](https://agentskills.io/) 开放标准：核心就是一份 `SKILL.md` 说明书加上脚本和模板，不绑定任何一家的模型或工具。Claude Code、Codex、Cursor、Gemini CLI 可以直接加载；接入 DeepSeek、豆包、Kimi、通义千问等模型的 agent，只要能读文件、能运行命令，也都能按它把片子做出来。
 
 整部片子都发生在一张真实光影的纸质桌面上：数字变成纸的厚度，时间变成钟，重复变成盖章。没有配音，也没有音乐，只有中文字幕和程序合成、精确卡点的音效。最后用无头 Chrome 加 GPU 离线渲染成 1080p60 视频。
 
@@ -41,21 +43,45 @@
 - **从脚本到成片的完整流程**：核查科学依据 → 设计脚本和比喻 → 时间轴 → 静帧 → 音效 → 校对片 → 成片，每一步都有检查清单。
 - **引擎和内容分离**：`engine/` 通用不改，每部片子只需要写 `film/` 下的四个文件。
 
+## 对 agent 的要求
+
+| 能力 | 是否必需 | 用在哪里 |
+|---|---|---|
+| 读写文件 | 必需 | 编写 `film/` 下的脚本、场景和音效 |
+| 运行命令行 | 必需 | 运行 Python 和 Node，渲染视频 |
+| 联网搜索 | 推荐 | 写脚本前核查科学依据。没有的话，agent 会请你提供资料，或把说法标成“未核实” |
+| 看图 | 推荐 | 检查静帧有没有裁切、字幕遮挡。用不能看图的模型时，由你打开 `stills/sheet.png` 看过后把问题告诉它 |
+
 ## 安装
 
-把仓库克隆到 Claude Code 的技能目录：
+先把仓库克隆到本地，再按你用的工具选一种方式让 agent 找到它。
 
 ```bash
-git clone https://github.com/gh1658/kepu-paper.git ~/.claude/skills/kepu-paper
+git clone https://github.com/gh1658/kepu-paper.git
 ```
 
-Windows PowerShell：
+### 方式一：支持 Agent Skills 的工具
 
-```powershell
-git clone https://github.com/gh1658/kepu-paper.git "$HOME\.claude\skills\kepu-paper"
+把整个 `kepu-paper` 文件夹放进该工具的技能目录，重启后会自动识别：
+
+| 工具 | 个人技能目录 |
+|---|---|
+| Claude Code | `~/.claude/skills/kepu-paper` |
+| OpenAI Codex | `~/.codex/skills/kepu-paper`，或项目里的 `.agents/skills/kepu-paper` |
+| 其他支持该标准的工具（Cursor、Gemini CLI、GitHub Copilot 等） | 见各工具文档中的 skills 目录 |
+
+各工具的目录位置可能随版本变化，以官方文档为准。
+
+### 方式二：任何其他 agent
+
+用 DeepSeek、豆包、Kimi 等模型驱动的 agent 或 IDE，如果还不支持 skills 目录，可以把下面这段话放进项目的规则文件（如 `AGENTS.md`、`.cursorrules`、Trae 或 Cline 的规则），或者每次开工时直接发给它：
+
+```text
+做科普视频、知识动画或解释类短片时，先完整阅读 <克隆路径>/kepu-paper/SKILL.md，
+严格按照里面的流程制作；需要时再读 references/ 下的文档和 examples/ 下的示例工程。
 ```
 
-重启 Claude Code 后技能即可生效。
+把 `<克隆路径>` 换成你实际克隆到的位置。
 
 ### 环境要求
 
@@ -72,18 +98,18 @@ pip install numpy scipy opencv-python imageio-ffmpeg
 
 ## 使用
 
-在 Claude Code 里直接说你想做什么，技能会自动触发，例如：
+直接告诉 agent 你想做什么。支持 skills 的工具会自动触发；用方式二接入的 agent 会按规则文件去读 `SKILL.md`。例如：
 
 - “做一个科普视频，讲为什么人会做梦”
 - “沿用上次的纸页风格，做一期关于咖啡因的知识动画”
 - “像《为什么时间越过越快》那样，解释一下……”
 
-Claude 会先联网核实科学依据，再给出脚本、核心比喻和分镜让你确认，确认后才开始做动画。
+agent 会先核实科学依据，再给出脚本、核心比喻和分镜让你确认，确认后才开始做动画。
 
 ### 手动新建工程
 
 ```bash
-python ~/.claude/skills/kepu-paper/scripts/new_project.py mv/kepu_<主题>
+python <克隆路径>/kepu-paper/scripts/new_project.py mv/kepu_<主题>
 ```
 
 默认放入一个 15 秒的可运行骨架。加 `--example` 会放入《为什么时间越过越快》的完整工程，适合先看效果或参考写法。
