@@ -20,7 +20,13 @@ film/cues.py      音效编排
 
 ## 开始之前
 
-确认环境，缺什么告诉用户：Node、带 `numpy scipy opencv-python imageio-ffmpeg` 的 Python、Chrome 或 Edge、一块独立显卡。缺 Python 包时用 `pip install`，先征得用户同意。
+先检查环境：
+
+```bash
+python <本技能目录>/scripts/check_env.py
+```
+
+它会检查 Python 包、Node、Chrome 或 Edge、ffmpeg、中文字体和显卡，再试渲染 1 秒，最后列出缺什么、怎么补。缺 Python 包用 `--install`、缺字体用 `--fonts` 重跑，这两项都要先征得用户同意。Node 和浏览器请用户自己装。全部通过再往下做。用户刚从 GitHub 部署本技能时，安装步骤见 `AGENTS.md`。
 
 本技能不依赖特定的 agent 或模型，但流程里有两步用到可选能力。没有时这样处理，并提前告诉用户：
 - **不能联网搜索**：请用户提供资料或链接；找不到依据的说法在依据表里标为“未核实”，片中不说成定论。

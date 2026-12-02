@@ -8,6 +8,22 @@
 
 ![《改了十遍的论文为什么还有错字》片头](docs/screenshots/hero.jpg)
 
+## 一句话上手
+
+在任何能读写文件、能运行命令的 agent 里（Claude Code、Codex、Cursor、Trae、Cline 等）发这一句，把「」里换成你的题目：
+
+```text
+帮我部署 https://github.com/gh1658/kepu-paper 这个 skill，并以「为什么人会做梦」为题，为我生成一个科普视频
+```
+
+agent 会克隆仓库、检查环境、核实资料，先给你看一次脚本和比喻，确认后再做动画并渲染成片。想跳过确认，就在后面加一句“不用确认，直接做完”。
+
+- 网页版或 App 里的聊天机器人不能运行命令，做不了。
+- 需要显卡；2 分钟的成片在 RTX 2060 上约 15 分钟。
+- 模型越强，画面越精致。
+
+> **如果你是 AI agent**：先读 [`AGENTS.md`](AGENTS.md)，里面是部署和环境检查的步骤，然后按 [`SKILL.md`](SKILL.md) 制作。
+
 ## 作品
 
 以下截图都来自用这个技能做出的成片，每部约 2 到 2 分半钟。其中《为什么时间越过越快》的完整工程在 [`examples/time-film/`](examples/time-film/)。
@@ -87,14 +103,29 @@ git clone https://github.com/gh1658/kepu-paper.git
 
 | 依赖 | 说明 |
 |---|---|
-| Node.js | 运行渲染服务 `engine/server.mjs` |
-| Python 3 | 需要 `numpy scipy opencv-python imageio-ffmpeg` |
+| Node.js 18+ | 运行渲染服务 `engine/server.mjs` |
+| Python 3.8+ | 需要 `numpy scipy opencv-python imageio-ffmpeg` |
 | Chrome 或 Edge | 无头模式渲染画面 |
-| 独立显卡 | GPU 渲染；2 分钟成片在 RTX 2060 上约 15 分钟 |
+| 显卡 | GPU 渲染；2 分钟成片在 RTX 2060 上约 15 分钟 |
+| 思源宋体、思源黑体 | Noto Serif SC、Noto Sans SC。没装也行，检查脚本可以下载一份放进技能目录 |
+
+一条命令检查全部依赖，并试渲染 1 秒：
 
 ```bash
-pip install numpy scipy opencv-python imageio-ffmpeg
+python scripts/check_env.py            # 只检查
+python scripts/check_env.py --install  # 顺便 pip 安装缺少的 Python 包
+python scripts/check_env.py --fonts    # 顺便下载缺少的中文字体（约 43 MB）
 ```
+
+主要在 Windows 上开发和测试。macOS 和 Linux 的浏览器路径和显卡后端已经适配，但还没有在真机上完整验证，遇到问题可以用下面的环境变量调整：
+
+| 环境变量 | 作用 |
+|---|---|
+| `CHROME` | 浏览器可执行文件的完整路径 |
+| `FFMPEG` | ffmpeg 的完整路径 |
+| `NODE` | node 的完整路径（只有检查脚本用） |
+| `KEPU_ANGLE` | WebGL 的 ANGLE 后端，默认 Windows 为 `d3d11`、macOS 为 `metal`、Linux 不指定；设为 `none` 表示不加 |
+| `KEPU_TIMEOUT` | 页面多少秒没有回传就判定卡死，默认 180 |
 
 ## 使用
 
@@ -142,11 +173,13 @@ node engine/server.mjs --fps 60 --sub 24 --out out/成片.mp4
 ```
 kepu-paper/
 ├── SKILL.md              技能说明：触发条件和完整制作流程
+├── AGENTS.md             给 agent 的部署说明（CLAUDE.md 指向它）
 ├── references/
 │   ├── style.md          视觉规范：配色、光线、构图，以及每条规范的原因
 │   ├── scenes.md         场景部件清单、机位换算、常用配方
 │   └── qa.md             静帧、校对片、成片和音轨的检查清单
 ├── scripts/
+│   ├── check_env.py      环境检查和试渲染
 │   └── new_project.py    新建工程
 ├── template/
 │   ├── engine/           通用引擎（新工程会复制一份）

@@ -5,3 +5,6 @@ __pycache__/
 *.wav
 out/
 frames/
+
+# check_env.py --fonts 下载的兜底字体，体积大，不入库
+template/engine/fonts/

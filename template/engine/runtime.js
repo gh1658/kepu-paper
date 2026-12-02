@@ -10,6 +10,14 @@ async function main() {
   const gl = createGL()
   const dbg = gl.getExtension('WEBGL_debug_renderer_info')
   await post('/log', 'GPU: ' + (dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)))
+  // 系统没装思源字体时，用 engine/fonts/ 里的字体文件兜底（scripts/check_env.py --fonts 会下载到技能的 template/engine/fonts/）
+  for (const [family, file] of [['Noto Serif SC', 'NotoSerifSC.ttf'], ['Noto Sans SC', 'NotoSansSC.ttf']]) {
+    try {
+      const f = new FontFace(family, `url(/engine/fonts/${file})`, { weight: '100 900' })
+      document.fonts.add(await f.load())
+      await post('/log', 'font: ' + file)
+    } catch {}
+  }
   await document.fonts.ready
   const mod = await import('/engine/world.js')
   const render = await mod.create(gl, null, { sub: q.get('sub') })
